@@ -1,0 +1,14 @@
+{
+  "plugin.name": "Favorites",
+  "plugin.description": "Bookmark files and folders and show them as a tree in the sidebar, like Favorites in Notepad++. By KaiNing",
+  "requires.node": "Node.js is required to run the Favorites plugin",
+  "setting.folderOpenWith.title": "Open bookmarked folders with",
+  "setting.folderOpenWith.description": "Whether a bookmarked folder opens in Explorer or in Winc.",
+  "setting.folderOpenWith.explorer": "Explorer",
+  "setting.folderOpenWith.winc": "Winc",
+  "page.favorites.title": "Favorites",
+  "button.open": "Open Favorites",
+  "button.add": "Add current file to Favorites",
+  "menu.add": "Add to Favorites",
+  "menu.remove": "Remove from Favorites"
+}

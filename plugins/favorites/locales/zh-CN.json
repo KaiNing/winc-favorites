@@ -1,0 +1,14 @@
+{
+  "plugin.name": "收藏夹",
+  "plugin.description": "收藏常用文件和文件夹，在侧边栏以树形列表常驻显示并快速打开，类似 Notepad++ 的 Favorites。作者：KaiNing",
+  "requires.node": "需要 Node.js 才能运行收藏夹插件",
+  "setting.folderOpenWith.title": "打开收藏的文件夹时",
+  "setting.folderOpenWith.description": "选择用资源管理器还是 Winc 打开收藏的文件夹。",
+  "setting.folderOpenWith.explorer": "资源管理器",
+  "setting.folderOpenWith.winc": "Winc",
+  "page.favorites.title": "收藏夹",
+  "button.open": "打开收藏夹",
+  "button.add": "收藏当前文件",
+  "menu.add": "添加到收藏夹",
+  "menu.remove": "从收藏夹移除"
+}

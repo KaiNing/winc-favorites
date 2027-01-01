@@ -1,0 +1,82 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "kainning.favorites",
+  "name": "%plugin.name%",
+  "description": "%plugin.description%",
+  "version": "2.0.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "categories": ["tools"],
+  "platforms": ["windows"],
+  "requires": [
+    { "program": "node", "message": "%requires.node%" }
+  ],
+  "permissions": [
+    { "kind": "process", "command": "node" },
+    { "kind": "file", "scope": "all" }
+  ],
+  "main": {
+    "command": "node ${plugin:dir}/main.js"
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "folderOpenWith",
+        "title": "%setting.folderOpenWith.title%",
+        "description": "%setting.folderOpenWith.description%",
+        "type": "choice",
+        "default": "explorer",
+        "options": ["explorer", "winc"],
+        "optionLabels": ["%setting.folderOpenWith.explorer%", "%setting.folderOpenWith.winc%"]
+      }
+    ],
+    "pages": [
+      {
+        "id": "favorites",
+        "title": "%page.favorites.title%",
+        "where": "sidebar",
+        "icon": "icons/star.svg"
+      },
+      {
+        "id": "favorites-section",
+        "title": "%page.favorites.title%",
+        "where": "section",
+        "icon": "icons/star.svg"
+      }
+    ],
+    "buttons": [
+      {
+        "command": "main:kainning.favorites.add",
+        "where": "toolbar",
+        "title": "%button.add%",
+        "icon": "icons/star-add.svg"
+      },
+      {
+        "command": "page:kainning.favorites.favorites",
+        "where": "sidebar",
+        "title": "%button.open%",
+        "icon": "icons/star.svg"
+      }
+    ],
+    "menus": [
+      {
+        "command": "main:kainning.favorites.add",
+        "where": ["file", "folder", "tab", "editor"],
+        "title": "%menu.add%",
+        "icon": "winc:add"
+      },
+      {
+        "command": "main:kainning.favorites.remove",
+        "where": ["file", "folder", "tab", "editor"],
+        "title": "%menu.remove%",
+        "icon": "winc:delete"
+      }
+    ],
+    "keybindings": [
+      { "key": "alt+shift+f", "command": "page:kainning.favorites.favorites" },
+      { "key": "alt+shift+a", "command": "main:kainning.favorites.add" }
+    ]
+  }
+}
