@@ -31,6 +31,7 @@ const state = {
   pages: new Set(),
   selected: null, // 'item:<路径>' | 'group:<分组名>' | null
   form: null, // { mode: 'add' | 'edit' | 'group', ... } | null
+  dataError: null, // 收藏数据文件读取/解析失败时的说明；非空时禁止写入
 };
 
 // ---------- 数据文件：%APPDATA%\winc\favorites.json ----------
@@ -52,13 +53,34 @@ function stripQuotes(s) {
   return String(s == null ? '' : s).trim().replace(/^["']+|["']+$/g, '');
 }
 
+function setDataError(message) {
+  const full = `${message}（${dataFile()}）`;
+  const isNew = state.dataError !== full;
+  state.dataError = full;
+  if (isNew) {
+    notify(`收藏数据文件读取失败，已禁止写入以免覆盖原文件：${full}。请修复后重启 Winc。`);
+  }
+}
+
 function loadData() {
   let raw;
   try {
     raw = JSON.parse(fs.readFileSync(dataFile(), 'utf8'));
-  } catch {
-    raw = {};
+  } catch (err) {
+    // 文件不存在 = 首次使用（空收藏可以正常保存）；
+    // 其它错误（JSON 损坏、权限等）必须暴露给用户，不能当空列表否则下次保存会覆盖整个文件
+    if (err && err.code === 'ENOENT') {
+      state.dataError = null;
+      return { groups: [], items: [] };
+    }
+    setDataError(`读取/解析失败：${(err && err.message) || err}`);
+    return { groups: [], items: [] };
   }
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    setDataError('格式无效（顶层应为 JSON 对象）');
+    return { groups: [], items: [] };
+  }
+  state.dataError = null;
   const data = { groups: [], items: [] };
   const seen = new Set();
   const normItem = (it) => {
@@ -99,6 +121,10 @@ function loadData() {
 }
 
 function saveData(data) {
+  if (state.dataError) {
+    notify(`收藏数据读取失败，已取消保存：${state.dataError}`);
+    return false;
+  }
   const file = dataFile();
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
@@ -150,7 +176,7 @@ const pending = new Map();
 function debugLog(text) {
   try {
     const dir = process.env.TEMP || process.env.TMP || path.dirname(dataFile());
-    fs.appendFileSync(path.join(dir, 'lukai-favorites.log'), `${new Date().toISOString()} ${text}\n`);
+    fs.appendFileSync(path.join(dir, 'kainning-favorites.log'), `${new Date().toISOString()} ${text}\n`);
   } catch {
     // 日志失败不影响功能
   }
@@ -287,7 +313,13 @@ function buildPageNodes() {
     },
   ];
 
-  if (treeItems.length) {
+  if (state.dataError) {
+    nodes.push({
+      type: 'text',
+      tone: 'error',
+      text: `收藏数据读取失败，已禁止写入以免覆盖原文件：${state.dataError}。请修复该文件后重启 Winc 或重新打开本面板。`,
+    });
+  } else if (treeItems.length) {
     nodes.push({ type: 'tree', id: TREE_ID, items: treeItems, selected: hasSel ? state.selected : null });
   } else {
     nodes.push({

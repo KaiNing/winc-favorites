@@ -3,45 +3,46 @@
   "manifestVersion": 1,
   "type": "code",
   "id": "kainning.favorites",
-  "name": "%plugin.name%",
-  "description": "%plugin.description%",
-  "version": "2.0.0",
+  "name": "收藏树",
+  "description": "收藏常用文件和文件夹，在侧边栏（或文件树下方）以树形列表常驻显示，支持自定义分组与显示名称、页面内表单编辑，单击即可打开。作者：KaiNing。",
+  "version": "3.0.0",
   "winc": ">=0.4.0",
   "license": "MIT",
   "categories": ["tools"],
   "platforms": ["windows"],
   "requires": [
-    { "program": "node", "message": "%requires.node%" }
+    { "program": "node", "message": "需要 Node.js 才能运行收藏树插件" }
   ],
   "permissions": [
     { "kind": "process", "command": "node" },
     { "kind": "file", "scope": "all" }
   ],
   "main": {
-    "command": "node ${plugin:dir}/main.js"
+    "command": "node ${plugin:dir}/.winc-bin/main.js",
+    "platforms": ["windows"]
   },
   "contributes": {
     "settings": [
       {
         "key": "folderOpenWith",
-        "title": "%setting.folderOpenWith.title%",
-        "description": "%setting.folderOpenWith.description%",
+        "title": "打开收藏的文件夹时",
+        "description": "选择用资源管理器还是 Winc 打开收藏的文件夹。",
         "type": "choice",
         "default": "explorer",
         "options": ["explorer", "winc"],
-        "optionLabels": ["%setting.folderOpenWith.explorer%", "%setting.folderOpenWith.winc%"]
+        "optionLabels": ["资源管理器", "Winc"]
       }
     ],
     "pages": [
       {
         "id": "favorites",
-        "title": "%page.favorites.title%",
+        "title": "收藏树",
         "where": "sidebar",
         "icon": "icons/star.svg"
       },
       {
         "id": "favorites-section",
-        "title": "%page.favorites.title%",
+        "title": "收藏树",
         "where": "section",
         "icon": "icons/star.svg"
       }
@@ -50,13 +51,13 @@
       {
         "command": "main:kainning.favorites.add",
         "where": "toolbar",
-        "title": "%button.add%",
+        "title": "收藏当前文件",
         "icon": "icons/star-add.svg"
       },
       {
         "command": "page:kainning.favorites.favorites",
         "where": "sidebar",
-        "title": "%button.open%",
+        "title": "打开收藏树",
         "icon": "icons/star.svg"
       }
     ],
@@ -64,19 +65,19 @@
       {
         "command": "main:kainning.favorites.add",
         "where": ["file", "folder", "tab", "editor"],
-        "title": "%menu.add%",
+        "title": "添加到收藏夹",
         "icon": "winc:add"
       },
       {
         "command": "main:kainning.favorites.remove",
         "where": ["file", "folder", "tab", "editor"],
-        "title": "%menu.remove%",
+        "title": "从收藏夹移除",
         "icon": "winc:delete"
       }
     ],
     "keybindings": [
-      { "key": "alt+shift+f", "command": "page:kainning.favorites.favorites" },
-      { "key": "alt+shift+a", "command": "main:kainning.favorites.add" }
+      { "key": "ctrl+alt+shift+f", "command": "page:kainning.favorites.favorites" },
+      { "key": "ctrl+alt+shift+a", "command": "main:kainning.favorites.add" }
     ]
   }
 }
