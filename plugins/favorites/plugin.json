@@ -19,7 +19,19 @@
   ],
   "main": {
     "command": "node ${plugin:dir}/.winc-bin/main.js",
-    "platforms": ["windows"]
+    "platforms": ["windows"],
+    "binaries": {
+      "windows-x64": {
+        "url": "https://github.com/KaiNing/winc-favorites/releases/download/v3.0.0/winc-favorites-windows-x64.zip",
+        "sha256": "4ffda1bdeb476c37809c61942263c4f33b0f585a775459b545253a742bdd5982",
+        "size": 7052
+      },
+      "windows-arm64": {
+        "url": "https://github.com/KaiNing/winc-favorites/releases/download/v3.0.0/winc-favorites-windows-arm64.zip",
+        "sha256": "4ffda1bdeb476c37809c61942263c4f33b0f585a775459b545253a742bdd5982",
+        "size": 7052
+      }
+    }
   },
   "contributes": {
     "settings": [
